@@ -1,0 +1,29 @@
+{
+  "agents": {
+    "insight_extraction_agent": {
+      "agent_id": "699f1baecd254d6e33e91d1a",
+      "name": "Insight Extraction Agent",
+      "has_kb": true,
+      "rag_id": "699f1b9aa098de59fa400f56"
+    },
+    "synthesis_comparison_agent": {
+      "agent_id": "699f1bc2d5b1b4a241025a0e",
+      "name": "Synthesis & Comparison Agent"
+    },
+    "citation_reference_agent": {
+      "agent_id": "699f1bd3d5b1b4a241025a10",
+      "name": "Citation & Reference Agent"
+    },
+    "research_orchestrator": {
+      "agent_id": "699f1beeffb707ebc4443026",
+      "name": "Research Orchestrator",
+      "is_manager": true
+    }
+  },
+  "knowledge_bases": {
+    "research_docs": {
+      "rag_id": "699f1b9aa098de59fa400f56",
+      "name": "ResearchLens Documents"
+    }
+  }
+}

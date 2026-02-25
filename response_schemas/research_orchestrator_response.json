@@ -1,0 +1,146 @@
+{
+  "agent_name": "Research Orchestrator",
+  "agent_id": "699f1beeffb707ebc4443026",
+  "description": "Coordinates insight extraction, synthesis, and citation agents; aggregates their outputs into a unified research brief",
+  "agent_type": "json",
+  "accessor": "result",
+  "auto_generated": true,
+  "response_schema": {
+    "research_topic": "string",
+    "executive_summary": "string",
+    "sources_analyzed": "number",
+    "competitive_intelligence": [
+      {
+        "insight": "string",
+        "source": "string",
+        "confidence": "string",
+        "citation_id": "string"
+      }
+    ],
+    "technical_feasibility": [
+      {
+        "insight": "string",
+        "source": "string",
+        "confidence": "string",
+        "citation_id": "string"
+      }
+    ],
+    "business_model_implications": [
+      {
+        "insight": "string",
+        "source": "string",
+        "confidence": "string",
+        "citation_id": "string"
+      }
+    ],
+    "comparative_analysis": {
+      "consensus": [
+        {
+          "point": "string",
+          "sources": [
+            "string"
+          ]
+        }
+      ],
+      "contradictions": [
+        {
+          "topic": "string",
+          "details": "string"
+        }
+      ],
+      "gaps": [
+        {
+          "topic": "string",
+          "description": "string"
+        }
+      ]
+    },
+    "top_actionable_insights": [
+      {
+        "insight": "string",
+        "category": "string",
+        "rationale": "string"
+      }
+    ],
+    "citations": [
+      {
+        "citation_id": "string",
+        "apa_format": "string",
+        "ieee_format": "string"
+      }
+    ],
+    "reference_list": [
+      "string"
+    ],
+    "research_quality_assessment": "string"
+  },
+  "example_response": {
+    "research_topic": "sample string",
+    "executive_summary": "sample string",
+    "sources_analyzed": 0,
+    "competitive_intelligence": [
+      {
+        "insight": "sample string",
+        "source": "sample string",
+        "confidence": "sample string",
+        "citation_id": "sample string"
+      }
+    ],
+    "technical_feasibility": [
+      {
+        "insight": "sample string",
+        "source": "sample string",
+        "confidence": "sample string",
+        "citation_id": "sample string"
+      }
+    ],
+    "business_model_implications": [
+      {
+        "insight": "sample string",
+        "source": "sample string",
+        "confidence": "sample string",
+        "citation_id": "sample string"
+      }
+    ],
+    "comparative_analysis": {
+      "consensus": [
+        {
+          "point": "sample string",
+          "sources": [
+            "sample string"
+          ]
+        }
+      ],
+      "contradictions": [
+        {
+          "topic": "sample string",
+          "details": "sample string"
+        }
+      ],
+      "gaps": [
+        {
+          "topic": "sample string",
+          "description": "sample string"
+        }
+      ]
+    },
+    "top_actionable_insights": [
+      {
+        "insight": "sample string",
+        "category": "sample string",
+        "rationale": "sample string"
+      }
+    ],
+    "citations": [
+      {
+        "citation_id": "sample string",
+        "apa_format": "sample string",
+        "ieee_format": "sample string"
+      }
+    ],
+    "reference_list": [
+      "sample string"
+    ],
+    "research_quality_assessment": "sample string"
+  }
+}

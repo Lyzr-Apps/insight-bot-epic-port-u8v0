@@ -1,0 +1,124 @@
+{
+  "agent_name": "Synthesis & Comparison Agent",
+  "agent_id": "699f1bc2d5b1b4a241025a0e",
+  "agent_type": "json",
+  "accessor": "json",
+  "has_module_outputs": false,
+  "response_schema": {
+    "name": "SynthesisComparisonResponse",
+    "strict": true,
+    "schema": {
+      "type": "object",
+      "properties": {
+        "executive_summary": { "type": "string" },
+        "category_summaries": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "category": { "type": "string" },
+              "summary": { "type": "string" },
+              "key_findings": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "finding": { "type": "string" },
+                    "importance": { "type": "string" },
+                    "confidence": { "type": "string" }
+                  },
+                  "required": ["finding", "importance", "confidence"],
+                  "additionalProperties": false
+                }
+              }
+            },
+            "required": ["category", "summary", "key_findings"],
+            "additionalProperties": false
+          }
+        },
+        "cross_source_analysis": {
+          "type": "object",
+          "properties": {
+            "consensus": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "point": { "type": "string" },
+                  "sources": { "type": "array", "items": { "type": "string" } }
+                },
+                "required": ["point", "sources"],
+                "additionalProperties": false
+              }
+            },
+            "contradictions": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "topic": { "type": "string" },
+                  "details": { "type": "string" }
+                },
+                "required": ["topic", "details"],
+                "additionalProperties": false
+              }
+            },
+            "gaps": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "topic": { "type": "string" },
+                  "description": { "type": "string" }
+                },
+                "required": ["topic", "description"],
+                "additionalProperties": false
+              }
+            }
+          },
+          "required": ["consensus", "contradictions", "gaps"],
+          "additionalProperties": false
+        },
+        "comparative_table": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "theme": { "type": "string" },
+              "source_analyses": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "source": { "type": "string" },
+                    "position": { "type": "string" }
+                  },
+                  "required": ["source", "position"],
+                  "additionalProperties": false
+                }
+              }
+            },
+            "required": ["theme", "source_analyses"],
+            "additionalProperties": false
+          }
+        },
+        "top_actionable_insights": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "insight": { "type": "string" },
+              "category": { "type": "string" },
+              "rationale": { "type": "string" }
+            },
+            "required": ["insight", "category", "rationale"],
+            "additionalProperties": false
+          }
+        },
+        "research_quality_assessment": { "type": "string" }
+      },
+      "required": ["executive_summary", "category_summaries", "cross_source_analysis", "comparative_table", "top_actionable_insights", "research_quality_assessment"],
+      "additionalProperties": false
+    }
+  }
+}

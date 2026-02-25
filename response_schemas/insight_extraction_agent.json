@@ -1,0 +1,75 @@
+{
+  "agent_name": "Insight Extraction Agent",
+  "agent_id": "699f1baecd254d6e33e91d1a",
+  "agent_type": "json",
+  "accessor": "json",
+  "has_module_outputs": false,
+  "response_schema": {
+    "name": "InsightExtractionResponse",
+    "strict": true,
+    "schema": {
+      "type": "object",
+      "properties": {
+        "competitive_intelligence": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "insight": { "type": "string" },
+              "source_document": { "type": "string" },
+              "section": { "type": "string" },
+              "confidence": { "type": "string" }
+            },
+            "required": ["insight", "source_document", "section", "confidence"],
+            "additionalProperties": false
+          }
+        },
+        "technical_feasibility": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "insight": { "type": "string" },
+              "source_document": { "type": "string" },
+              "section": { "type": "string" },
+              "confidence": { "type": "string" }
+            },
+            "required": ["insight", "source_document", "section", "confidence"],
+            "additionalProperties": false
+          }
+        },
+        "business_model_implications": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "insight": { "type": "string" },
+              "source_document": { "type": "string" },
+              "section": { "type": "string" },
+              "confidence": { "type": "string" }
+            },
+            "required": ["insight", "source_document", "section", "confidence"],
+            "additionalProperties": false
+          }
+        },
+        "contradictions": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "topic": { "type": "string" },
+              "source_a": { "type": "string" },
+              "position_a": { "type": "string" },
+              "source_b": { "type": "string" },
+              "position_b": { "type": "string" }
+            },
+            "required": ["topic", "source_a", "position_a", "source_b", "position_b"],
+            "additionalProperties": false
+          }
+        }
+      },
+      "required": ["competitive_intelligence", "technical_feasibility", "business_model_implications", "contradictions"],
+      "additionalProperties": false
+    }
+  }
+}

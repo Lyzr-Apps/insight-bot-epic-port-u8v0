@@ -1,0 +1,58 @@
+{
+  "agent_name": "Citation & Reference Agent",
+  "agent_id": "699f1bd3d5b1b4a241025a10",
+  "agent_type": "json",
+  "accessor": "json",
+  "has_module_outputs": false,
+  "response_schema": {
+    "name": "CitationReferenceResponse",
+    "strict": true,
+    "schema": {
+      "type": "object",
+      "properties": {
+        "citations": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "citation_id": { "type": "string" },
+              "apa_format": { "type": "string" },
+              "ieee_format": { "type": "string" },
+              "source_document": { "type": "string" }
+            },
+            "required": ["citation_id", "apa_format", "ieee_format", "source_document"],
+            "additionalProperties": false
+          }
+        },
+        "insight_citation_map": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "insight_summary": { "type": "string" },
+              "citation_ids": { "type": "array", "items": { "type": "string" } }
+            },
+            "required": ["insight_summary", "citation_ids"],
+            "additionalProperties": false
+          }
+        },
+        "reference_list_apa": { "type": "array", "items": { "type": "string" } },
+        "reference_list_ieee": { "type": "array", "items": { "type": "string" } },
+        "incomplete_citations": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "source": { "type": "string" },
+              "missing_fields": { "type": "array", "items": { "type": "string" } }
+            },
+            "required": ["source", "missing_fields"],
+            "additionalProperties": false
+          }
+        }
+      },
+      "required": ["citations", "insight_citation_map", "reference_list_apa", "reference_list_ieee", "incomplete_citations"],
+      "additionalProperties": false
+    }
+  }
+}

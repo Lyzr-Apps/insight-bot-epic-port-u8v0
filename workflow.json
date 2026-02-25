@@ -1,0 +1,96 @@
+{
+  "workflow": {
+    "nodes": [
+      {
+        "id": "input_node",
+        "type": "Input",
+        "label": "User Research Documents",
+        "nodeCategory": "input"
+      },
+      {
+        "id": "manager_agent",
+        "type": "Agent",
+        "label": "Research Orchestrator",
+        "nodeCategory": "agent"
+      },
+      {
+        "id": "insight_agent",
+        "type": "Agent",
+        "label": "Insight Extraction Agent",
+        "nodeCategory": "agent"
+      },
+      {
+        "id": "synthesis_agent",
+        "type": "Agent",
+        "label": "Synthesis & Comparison Agent",
+        "nodeCategory": "agent"
+      },
+      {
+        "id": "citation_agent",
+        "type": "Agent",
+        "label": "Citation & Reference Agent",
+        "nodeCategory": "agent"
+      },
+      {
+        "id": "output_node",
+        "type": "Output",
+        "label": "Research Brief Output",
+        "nodeCategory": "end"
+      }
+    ],
+    "edges": [
+      { "source": "input_node", "target": "manager_agent" },
+      { "source": "manager_agent", "target": "insight_agent" },
+      { "source": "manager_agent", "target": "synthesis_agent" },
+      { "source": "manager_agent", "target": "citation_agent" },
+      { "source": "insight_agent", "target": "output_node" },
+      { "source": "synthesis_agent", "target": "output_node" },
+      { "source": "citation_agent", "target": "output_node" }
+    ]
+  },
+  "agents": {
+    "insight_agent": {
+      "agent_id": "699f1baecd254d6e33e91d1a",
+      "name": "Insight Extraction Agent",
+      "type": "sub-agent",
+      "provider": "openai",
+      "model": "gpt-4.1",
+      "temperature": 0.3,
+      "top_p": 1,
+      "has_kb": true,
+      "rag_id": "699f1b9aa098de59fa400f56"
+    },
+    "synthesis_agent": {
+      "agent_id": "699f1bc2d5b1b4a241025a0e",
+      "name": "Synthesis & Comparison Agent",
+      "type": "sub-agent",
+      "provider": "openai",
+      "model": "gpt-4.1",
+      "temperature": 0.4,
+      "top_p": 0.95
+    },
+    "citation_agent": {
+      "agent_id": "699f1bd3d5b1b4a241025a10",
+      "name": "Citation & Reference Agent",
+      "type": "sub-agent",
+      "provider": "openai",
+      "model": "gpt-4.1",
+      "temperature": 0.2,
+      "top_p": 1
+    },
+    "manager_agent": {
+      "agent_id": "699f1beeffb707ebc4443026",
+      "name": "Research Orchestrator",
+      "type": "manager",
+      "provider": "openai",
+      "model": "gpt-4.1",
+      "temperature": 0.3,
+      "top_p": 1,
+      "managed_agents": [
+        "699f1baecd254d6e33e91d1a",
+        "699f1bc2d5b1b4a241025a0e",
+        "699f1bd3d5b1b4a241025a10"
+      ]
+    }
+  }
+}

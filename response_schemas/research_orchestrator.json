@@ -1,0 +1,134 @@
+{
+  "agent_name": "Research Orchestrator",
+  "agent_id": "699f1beeffb707ebc4443026",
+  "agent_type": "json",
+  "accessor": "json",
+  "has_module_outputs": false,
+  "response_schema": {
+    "name": "ResearchBriefResponse",
+    "strict": true,
+    "schema": {
+      "type": "object",
+      "properties": {
+        "research_topic": { "type": "string" },
+        "executive_summary": { "type": "string" },
+        "sources_analyzed": { "type": "number" },
+        "competitive_intelligence": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "insight": { "type": "string" },
+              "source": { "type": "string" },
+              "confidence": { "type": "string" },
+              "citation_id": { "type": "string" }
+            },
+            "required": ["insight", "source", "confidence", "citation_id"],
+            "additionalProperties": false
+          }
+        },
+        "technical_feasibility": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "insight": { "type": "string" },
+              "source": { "type": "string" },
+              "confidence": { "type": "string" },
+              "citation_id": { "type": "string" }
+            },
+            "required": ["insight", "source", "confidence", "citation_id"],
+            "additionalProperties": false
+          }
+        },
+        "business_model_implications": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "insight": { "type": "string" },
+              "source": { "type": "string" },
+              "confidence": { "type": "string" },
+              "citation_id": { "type": "string" }
+            },
+            "required": ["insight", "source", "confidence", "citation_id"],
+            "additionalProperties": false
+          }
+        },
+        "comparative_analysis": {
+          "type": "object",
+          "properties": {
+            "consensus": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "point": { "type": "string" },
+                  "sources": { "type": "array", "items": { "type": "string" } }
+                },
+                "required": ["point", "sources"],
+                "additionalProperties": false
+              }
+            },
+            "contradictions": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "topic": { "type": "string" },
+                  "details": { "type": "string" }
+                },
+                "required": ["topic", "details"],
+                "additionalProperties": false
+              }
+            },
+            "gaps": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "topic": { "type": "string" },
+                  "description": { "type": "string" }
+                },
+                "required": ["topic", "description"],
+                "additionalProperties": false
+              }
+            }
+          },
+          "required": ["consensus", "contradictions", "gaps"],
+          "additionalProperties": false
+        },
+        "top_actionable_insights": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "insight": { "type": "string" },
+              "category": { "type": "string" },
+              "rationale": { "type": "string" }
+            },
+            "required": ["insight", "category", "rationale"],
+            "additionalProperties": false
+          }
+        },
+        "citations": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "citation_id": { "type": "string" },
+              "apa_format": { "type": "string" },
+              "ieee_format": { "type": "string" }
+            },
+            "required": ["citation_id", "apa_format", "ieee_format"],
+            "additionalProperties": false
+          }
+        },
+        "reference_list": { "type": "array", "items": { "type": "string" } },
+        "research_quality_assessment": { "type": "string" }
+      },
+      "required": ["research_topic", "executive_summary", "sources_analyzed", "competitive_intelligence", "technical_feasibility", "business_model_implications", "comparative_analysis", "top_actionable_insights", "citations", "reference_list", "research_quality_assessment"],
+      "additionalProperties": false
+    }
+  }
+}
